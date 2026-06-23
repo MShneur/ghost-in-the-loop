@@ -11,6 +11,38 @@ Before starting any new work, read the relevant sections — you may be repeatin
 
 ---
 
+## Session: v7.1.0 — IN PROGRESS (not yet released)
+
+Working build. Nothing pushed. Unit suite at 157/157 (was 140; +17 Workshop safety tests). Each feature below was syntax-checked and the full suite re-run before moving on.
+
+### Root-cause corrections (don't repeat these)
+- **"Stopped short at 19/20" was NOT an early-HALT bug.** First diagnosis added progress-mismatch HALT detection — wrong. Real cause: the hard `maxRounds=20` cap silently paused a chat that legitimately needed ~24 rounds. Reverted the mismatch logic. **Lesson: a hard cap that stops without asking reads as "the script broke," not "a limit was hit." Always surface limits as a soft checkpoint with one-tap continuation.**
+- **Mobile stuck-screen** was a send that was never confirmed: `engineSend` assumed success the instant it clicked/pressed Enter, and `assertInteractionSafe` blocks on `!document.hasFocus()`, so a notification stealing focus at the send moment swallowed the keystroke and the loop parked forever. Fix: confirm generation actually started (`isGenerating()` or output grew) within `SEND_CONFIRM_MS`, re-fire up to `SEND_MAX_RETRIES`, else pause + report.
+
+### What shipped in this build
+- **Send-confirmation watchdog** (`_onSendOk`/`_confirmSend`/`_refireSend`, branch atop `engineTick`).
+- **Round limit → soft `LIMIT` checkpoint** with `engineLimit()`/`extendLimit()`, routed through one `primaryAction()` dispatcher (mini-bar, Run play, Alt+P all consistent).
+- **Drift checkpoint UI (3a/3b)**: prominent `Step X/Y` counter + separate dim **drift-guard countdown** (`N left of 25`, amber ≤5, own ↻ reset). At the ceiling: **Continue / ⊕ Reground / ✋ Stop & wait**. Reground re-anchors to `L.originalTask` (captured at launch).
+- **Re-detect button (3c)**: `reDetect()` clears `_cache` + `_deepLast`, re-resolves `PLAT`, re-probes — fixes browser→app→"can't find input" without a reload.
+- **Reporter module**: zero embedded credentials; clipboard / pre-filled-issue / drop-in worker transports.
+- **Veil**: Popover-API top-layer (feature-detected fallback) fixes "behind the app"; FPS-gated 3-ghost parallax; `visibilitychange` re-assert.
+- **Gold left-edge dock** (`dock-left` position). **Host-menu injection was rejected** by committee on the certainty bar — 21 host menus × React re-renders = unmeetable "won't break / won't lag." The dock is our own top-layer element; no host-DOM coupling.
+- **Workshop** (community content) — see ARCHITECTURE "Workshop layer".
+
+### Workshop — design decisions (committee)
+- **One combined `.gitl.json` bundle**, either array may be empty. (Single file = one share link; matches VS Code/Obsidian/extension norms.)
+- **Import is purely additive.** Built-in ids are IMMUTABLE; custom-id clashes auto-rename (`x` → `x_2`). Rationale: a bad/malicious import must never destroy existing items or break core behavior. Verified by `tests/workshop.test.js` (built-in-overwrite attempts produce a renamed copy, original untouched).
+- **Import/Export UI in Roles + Flow** (in-context), one shared module, not a separate tab.
+- **Safeties path**: 512 KB file cap before parse, 200-item cap, per-field truncation, per-item validation (skip-not-fail), and an `_esc()` helper so imported label/inject/stage text can never inject markup into Ghost's own panel (previous persona/flow renderers interpolated raw strings — closed).
+
+### Still open before release
+- Evolving/Extended posture prompts (synthesize from Perplexity dump in project files).
+- Firefox `content.js` rebuild from this engine.
+- Playwright e2e re-run.
+- Final CHANGELOG/README pass.
+
+---
+
 ## Session: v7.0.0 — Replit e2e final round: 51/51 (2026-06-14)
 
 ### Result

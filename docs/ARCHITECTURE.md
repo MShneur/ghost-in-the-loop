@@ -8,13 +8,13 @@
 ## File Structure
 
 ```
-ghost-in-the-loop.user.js    Main userscript (~2400 lines)
+ghost-in-the-loop.user.js    Main userscript (~3250 lines)
 extension/
   manifest.json              Firefox MV3 manifest
   content.js                 Built from userscript via sed extraction + GM shim header
 tests/
   setup.js                   VM harness: mocks GM_*, injects export hook into IIFE
-  *.test.js                  Unit tests (126 total)
+  *.test.js                  Unit tests (157 total)
 docs/
   ARCHITECTURE.md            This file
 CHANGELOG.md                 What shipped per version
@@ -112,6 +112,26 @@ Each platform entry in `PROFILES{}` must have:
 `Adapter.injectText(el, text)` uses the `inject` mode to set text without destroying editor state.
 
 **⚠ Never use `innerHTML = ''` on platform input elements.** Destroys ProseMirror state on Claude and Perplexity. Use `replaceChildren()` or target only the GITL panel.
+
+---
+
+## Workshop Layer (community content)
+
+Custom personas & workflows live in the `Workshop` module, layered on top of the immutable built-in `PERSONA_LIBRARY` / `WORKFLOW_LIBRARY` constants.
+
+**Read path:** all consumers go through `allPersonas()` / `allWorkflows()`, which return `Object.assign({}, BUILTINS, Workshop.<store>)`. Built-ins always win on key collision at read time; the store is merged on top only for distinct keys. Never read the raw `*_LIBRARY` constant for resolution/UI — always the accessor — or custom items vanish.
+
+**Stores:** `Workshop.personas` / `Workshop.workflows`, persisted as JSON under GM keys `customPersonas` / `customWorkflows` (both in `GM_KEYS`). Loaded once in `safeBoot` via `Workshop.load()`.
+
+**Invariants (enforced + unit-tested in `tests/workshop.test.js`):**
+- Built-in ids are immutable. `importBundle`/`addX` seed the "taken" set with built-in keys, so a clashing import is auto-renamed (`researcher` → `researcher_2`), never an overwrite.
+- Import is additive and total: a malformed item is skipped (counted), never aborts the batch.
+- Safety caps in `WORKSHOP_LIMITS`: 512 KB file (checked before `JSON.parse`), 200 items, field truncation (label 40, inject 4000, desc 200, stage 2000, ≤20 stages).
+- All custom text is rendered through `_esc()` before interpolation into panel `innerHTML`. Imported strings are untrusted — without this they could inject markup into Ghost's own UI.
+
+**Bundle format** (`exportBundle`): `{ schema:'gitl-workshop/1', tool, version, exported, personas:[{id,label,inject}], workflows:[{id,label,desc,stages[]}] }`. Either array may be empty. `importBundle` accepts files with or without `schema` but rejects a present-but-wrong schema.
+
+**UI:** create forms + ★-badged custom items with tap-twice delete in Roles (personas) and Flow (workflows); shared `⬆ Import / ⬇ Export / 🌐 Share` row in both; Share deep-links to the `workshop` help section (GitHub Discussions + `workshop`-tagged issue submission).
 
 ---
 

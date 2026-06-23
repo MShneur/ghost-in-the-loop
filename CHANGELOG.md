@@ -1,5 +1,33 @@
 # Changelog
 
+## [8.0.0] — DEV BUILD (features complete, UI reskin pending)
+
+> Working build. Not pushed. Items below are locked + unit-tested unless marked ⏳ unfinished.
+
+### Send-confirmation watchdog (fixes mobile stuck-screen)
+A send was previously assumed successful the instant the button was clicked / Enter pressed. If a notification stole focus at that exact moment (`assertInteractionSafe` blocks on `!document.hasFocus()`), the keystroke could be swallowed and the loop would sit parked forever. Now, after every send, generation must actually begin — `Adapter.isGenerating()` true OR output text grows — within `SEND_CONFIRM_MS` (9s). If not, the send re-fires up to `SEND_MAX_RETRIES` (2) before pausing with a captured report. New helpers: `_onSendOk`, `_confirmSend`, `_refireSend`; confirmation branch at top of `engineTick`.
+
+### Round limit → soft checkpoint (fixes "stopped short at 19/20")
+Root cause of the early-stop reports: `maxRounds` (default 20) hard-paused a chat that was legitimately running longer (e.g. to 24). The cap now pauses in a dedicated `LIMIT` state instead of stranding the run — *"Hit 20 auto-continues — still going. ▶ to run 20 more."* One tap (expanded panel, collapsed mini-bar, or Alt+P, all via new `primaryAction()` dispatcher) extends the cap by one increment and resumes. Asks again every increment, so a runaway loop still can't burn tokens unattended. New: `engineLimit()`, `extendLimit()`, `LIMIT` state in status/mini-bar with pulsing ▶.
+
+### Reporter module (zero embedded credentials)
+Structured trouble reports assembled automatically on send-unconfirmed, early stalls, and probe failures; plus a manual "⚠ Report a problem" button. Pluggable transport: clipboard copy (default), pre-filled GitHub issue URL (one tap, no login-as-maintainer), and a drop-in `REPORT_WORKER_URL` slot for a future silent relay. No write token is ever shipped in the script. In-panel banner with 📋 Copy / ↗ Open issue.
+
+### Flow tab — usability rebuild
+Previously a dead end on mobile: select a workflow, see "Reset", no ▶, no guidance, tapping a stage did nothing. Now: a ▶ Start workflow button on the tab itself, plain-language "how this works," per-stage vertical INSERT buttons (drop one stage's prompt into the chat box manually), and ▶ Start respects the Pause-between toggle (required for Lens Relay model-swapping). New: `startWorkflow()`, `insertPrompt()`.
+
+### Per-tab help icons
+Each tab gets a small `?` that deep-links to that tab's help section, with a back button that returns to the originating tab. New `TAB_HELP` map, `prevTab` state.
+
+### Workshop — community content (custom personas & workflows)
+Create custom personas (Roles) and workflows (Flow), each with a ★ badge and tap-twice delete. Export all custom items to one shareable `.gitl.json` bundle; import others' bundles additively (built-ins immutable, custom-id clashes auto-rename). Shared Import/Export/Share row in both tabs; Share deep-links to GitHub Discussions + `workshop`-tagged issue submission. Safeties: 512 KB/200-item caps, field truncation, per-item validation, and `_esc()` markup-injection guard on all custom text. New `Workshop` module + `allPersonas()`/`allWorkflows()` merge accessors. Covered by 17 new unit tests (`tests/workshop.test.js`).
+
+### ⏳ Unfinished in this build (do not release until done)
+- Evolving / Extended thinking-posture prompts (synthesize from Perplexity research dump)
+- Firefox `content.js` rebuild from this engine
+- Playwright e2e re-run (unit at 157/157)
+- README pass
+
 ## [7.0.0] — STABLE (2026-06-14)
 
 **51/51 e2e tests passing across 11 Playwright spec files. 140/140 unit tests passing.**

@@ -73,6 +73,8 @@ if (typeof __GITL_TEST_SINK__ !== 'undefined') {
     '_tabLockKey','GITL_TAB_ID','RecoveryEngine','GhostBus',
     'gitlSha256','buildCapsuleV2','buildFilename','PROFILES',
     'FUZZY_PROCEED','FUZZY_HALT','WORKFLOW_LIBRARY','PERSONA_LIBRARY',
+    'Workshop','WORKSHOP_LIMITS','allPersonas','allWorkflows',
+    'POSTURES','POSTURE_CEILING','PAYLOADS',
     'startTabHeartbeat','engineSend','engineHalt','enginePause'
   ].forEach(name => {
     try { if (typeof eval(name) !== 'undefined') _exp[name] = eval(name); } catch(_) {}
@@ -110,7 +112,7 @@ const ctx = vm.createContext({
   GM_getValue:          global.GM_getValue,
   GM_setValue:          global.GM_setValue,
   GM_addStyle:          global.GM_addStyle,
-  __GITL_V7__:          false,     // allow the script to initialise
+  __GITL_V8__:          false,     // allow the script to initialise
   __GITL_TEST_SINK__:   sink,
   history:              global.history || { pushState: ()=>{}, replaceState: ()=>{} },
 });
