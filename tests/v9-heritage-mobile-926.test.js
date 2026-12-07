@@ -12,11 +12,11 @@ function boot(settings={}){
   w.eval(src);
   return {p:w.document.querySelector('#gitl9'),store,close:()=>w.close()};
 }
-describe('9.0.27 heritage and new structural mobile layouts',()=>{
+describe('9.0.28 heritage and new structural mobile layouts',()=>{
   test('fresh install defaults to actual v8-inspired circular Play top-tab layout',()=>{
     const {p,close}=boot();try{
       expect(p.dataset.skin).toBe('heritage-v8');
-      expect(p.querySelector('.head .g-version').textContent).toBe('v9.0.27');
+      expect(p.querySelector('.head .g-version').textContent).toBe('v9.0.28');
       expect(p.querySelector('[data-a="quick-play"] .g-play-word')).toBeTruthy();
       expect(p.querySelectorAll('nav.g-site-nav [data-tab]')).toHaveLength(7);
       expect(src).toContain('#gitl9:not(.collapsed)[data-skin="heritage-v8"] .g-skin-nav{order:1');
@@ -39,7 +39,8 @@ describe('9.0.27 heritage and new structural mobile layouts',()=>{
     const {p,close}=boot();try{
       p.querySelector('[data-tab="settings"]').click();
       const names=[...p.querySelectorAll('select[data-skin] option')].map(el=>el.value);
-      expect(names).toEqual(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave',
+      expect(names).toHaveLength(23);
+      expect(names.slice(0,8)).toEqual(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave',
         'micro-edge','tab-popover','peek-sheet']);
       expect(src).toContain('grid-template-columns:repeat(4,minmax(0,1fr))!important');
       expect(src).toContain('#gitl9:not(.collapsed)[data-skin="orbit-one"] .head{');
