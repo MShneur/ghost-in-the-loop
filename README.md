@@ -1,4 +1,4 @@
-# 👻 Ghost in the Loop 9.0.20
+# 👻 Ghost in the Loop 9.0.28
 
 Ghost is a **mechanical relay with a rich control shell**. The AI owns reasoning, planning, committees, and decisions.
 
@@ -12,7 +12,8 @@ Ghost is a **mechanical relay with a rich control shell**. The AI owns reasoning
 - **Personas** — single personas, multi-persona committees, custom Workshop packs.
 - **AoA** — canonical Agents-of-AI / CTRL-AI / R-Duck prompt activators.
 - **Export** — API/archive-first Markdown/JSON with truthful partial fallback.
-- **Setup** — 17 built-in skins (including [Ghostwave and Ghostwave Compact](docs/skins/GHOSTWAVE_V9.md) plus [A Edge Rail and D Command Selector](docs/ux/GITL_SELECTED_A_D_SKINS_20261026.md)), accents, sound, notifications, Quick Start and placement.
+- **Variants** — switch Classic, Drift Dock, or Modern UI within one installation; select Archive Auto, paged, tree, or manual-scroll export readers independently. No second Send path.
+- **Setup** — 23 selectable built-in skins (including [Ghostwave and Ghostwave Compact](docs/skins/GHOSTWAVE_V9.md) plus [A Edge Rail and D Command Selector](docs/ux/GITL_SELECTED_A_D_SKINS_20261026.md)), accents, sound, notifications, Quick Start and placement.
 
 Placement supports right dock, left dock, draggable float, composer-row, and header-row. Docked panels collapse to a side rail.
 
@@ -47,9 +48,9 @@ Model Relay uses the corresponding `[[AOA::...]]` controls.
 
 ## Version identity
 
-- Userscript/npm: **9.0.20**
-- WebExtension numeric version: **9.0.20**
-- WebExtension display version: **9.0.20**
+- Userscript/npm: **9.0.28**
+- WebExtension numeric version: **9.0.28**
+- WebExtension display version: **9.0.28**
 - Stable update/download channel: `main`
 
 The extension runtime is generated from `ghost-in-the-loop.user.js`.

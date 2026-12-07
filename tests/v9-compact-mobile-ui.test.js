@@ -59,7 +59,9 @@ describe('compact Ghost mobile UI',()=>{
   test('all previous skins, heritage and new layouts still available',()=>{
     const {p,close}=boot();try{
       p.querySelector('[data-tab="settings"]').click();
-      expect([...p.querySelectorAll('select[data-skin] option')].map(o=>o.value)).toEqual(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave','micro-edge','tab-popover','peek-sheet']);
+      const choices=[...p.querySelectorAll('select[data-skin] option')].map(o=>o.value);
+      expect(choices).toHaveLength(23);
+      expect(choices.slice(0,8)).toEqual(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave','micro-edge','tab-popover','peek-sheet']);
       p.querySelector('[data-tab="export"]').click();
       for(const action of ['copy','md','json'])expect(p.querySelector('[data-a="'+action+'"]')).toBeTruthy();
       expect(p.querySelector('[data-vault-action="save"]')).toBeTruthy();
@@ -108,7 +110,7 @@ describe('editorial UX hierarchy (v8-inspired)',()=>{
   test('blue-tinted classic remains one option, other skins stay intact',()=>{
     const {p,close}=boot();try{
       p.querySelector('nav.g-site-nav [data-tab="settings"]').click();
-      expect(p.querySelectorAll('select[data-skin] option')).toHaveLength(8);
+      expect(p.querySelectorAll('select[data-skin] option')).toHaveLength(23);
       expect(src).toContain("classic:{ name:'Classic', bg:'#121922'");
     }finally{close()}
   });

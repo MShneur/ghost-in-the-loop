@@ -41,7 +41,7 @@ test('every active skin shows version/state, all seven top tabs, then the scroll
        playBorderRadius:getComputedStyle(head.querySelector('[data-a="quick-play"]')).borderRadius};
    });
    expect(result.skin).toBe(skin);
-   expect(result.version).toBe('v9.0.27');
+   expect(result.version).toBe('v9.0.28');
    expect(result.state).toBe('IDLE');
    expect(result.navCount).toBe(7);
    expect(result.visible).toEqual([true,true,true,true,true]);
