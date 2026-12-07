@@ -1,4 +1,4 @@
-# 👻 Ghost in the Loop 9.0.20
+# 👻 Ghost in the Loop 9.0.28
 
 Ghost is a **mechanical relay with a rich control shell**. The AI owns reasoning, planning, committees, and decisions.
 
