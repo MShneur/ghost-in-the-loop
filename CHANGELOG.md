@@ -1,3 +1,12 @@
+## [9.0.28] - selectable per-function variants (Linux browser candidate)
+
+- Exposes Classic six-section, historical Drift Dock checkpoint, and Modern seven-section interfaces in one installation; AoA stays accessible in all modes.
+- Retains all 23 original skin definitions and the Heritage, Orbit, Folio layout switcher.
+- Exposes preferred export readers: automatic archive fallback, paged history, conversation tree, and manual page scroll; no duplicate Send path.
+- Restores a manual regrounding draft and bounded drift limit without autonomous retries. Keeps users in control of sending.
+- Reduces panel occlusion of the host composer in dock and floating positions. No permission expansion.
+- Linux Chromium fixture tested; authenticated Android field acceptance not yet established.
+
 ## [9.0.27] - menu-first UI and export text-gap clarity (field candidate)
 
 - Always show seven navigation tabs beneath version and live state, with only the selected section scrolling. Retains circular Play, all saved skin choices and one Send authority.
