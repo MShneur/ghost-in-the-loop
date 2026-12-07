@@ -24,12 +24,13 @@ function GM_notification(detail) {
 _initStore().then(() => {
 
 (() => {
+
 'use strict';
 if (window.__GITL_V9__ === true) return;
 if (window.__GITL_V9_BOOTING__ && Date.now() - window.__GITL_V9_BOOTING__ < 15000) return;
 window.__GITL_V9_BOOTING__ = Date.now();
 
-const VER = '9.0.27';
+const VER = '9.0.28';
 const TICK_MS = 1000;
 const VALID_QUIET_MS = 1400;
 const DRIFT_QUIET_MS = 9000;
@@ -94,12 +95,20 @@ const SKINS = Object.freeze({
   'folio-top':{ name:'Folio · Section Cards', bg:'#eeeef2', surface:'#fff', panel:'#f8f9fc', border:'#bdc4d4', text:'#202435', muted:'#535c72', accent:'#445bd4', accentBg:'#dce1ff', radius:'7px', shadow:'0 9px 24px rgba(30,40,80,.20)' }
 });
 // Existing five remain unchanged; three separately structured mobile layouts are added.
-const ACTIVE_UI_SKINS=Object.freeze(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave','micro-edge','tab-popover','peek-sheet']);
+const BASE_UI_SKINS=Object.freeze(['heritage-v8','orbit-one','folio-top','edge-rail','ghostwave','micro-edge','tab-popover','peek-sheet']);
+const LEGACY_UI_SKINS=Object.freeze(Object.keys(SKINS).filter(id=>!BASE_UI_SKINS.includes(id)));
+const ACTIVE_UI_SKINS=Object.freeze([...BASE_UI_SKINS,...LEGACY_UI_SKINS]);
 const ACTIVE_SKIN_NAMES=Object.freeze({'heritage-v8':'Heritage v8 · circular Play + top sections',
   'orbit-one':'Orbit · floating circular Play','folio-top':'Folio · section cards',
   'edge-rail':'Previous · Edge Rail',ghostwave:'Previous · Animated Ghostwave',
   'micro-edge':'Previous · Micro Edge','tab-popover':'Previous · Top Popover','peek-sheet':'Previous · Peek Sheet'});
 const QUICK_LAYOUT_SKINS=Object.freeze(['heritage-v8','orbit-one','folio-top']);
+// Per-function alternatives retain exactly one Send authority.
+const UI_VARIANTS=Object.freeze({classic:'1 · Classic six sections (v8.8.3)',
+  drift:'2 · Drift Dock and manual checkpoint (v8.0)',
+  modern:'3 · Modern seven sections (9.0.27)'});
+const EXPORT_VARIANTS=Object.freeze({auto:'Auto · safe reader fallback',
+  '1':'Reader 1 · paged history','2':'Reader 2 · conversation tree','3':'Reader 3 · page scroll'});
 const EXPORT_PATIENCE_MS=15*60*1000;
 const EXPORT_WAIT_FOR_HISTORY_MS=12*1000;
 const ACCENTS = Object.freeze({
@@ -298,6 +307,10 @@ let placement = String(GM_getValue('v9.placement', GM_getValue('panelPosition','
 const placementMap = {dock:'dock-right','dock-left':'dock-left','top-right':'float','top-left':'float','bot-right':'float','bot-left':'float','bottom-bar':'composer-row'};
 placement = placementMap[placement] || placement;
 if(!['dock-right','dock-left','float','composer-row','header-row'].includes(placement)) placement='dock-right';
+let uiVariant = String(GM_getValue('v9.uiVariant','modern')||'modern');
+if(!UI_VARIANTS[uiVariant])uiVariant='modern';
+let exportVariant = String(GM_getValue('v9.exportVariant','auto')||'auto');
+if(!EXPORT_VARIANTS[exportVariant])exportVariant='auto';
 let floatPos = getJsonValue('v9.floatPos',{x:null,y:58});
 if(!floatPos || typeof floatPos!=='object') floatPos={x:null,y:58};
 let advancedOpen = !!GM_getValue('v9.advancedOpen', false);
@@ -3003,6 +3016,84 @@ style.textContent += `
 }
 
 `;
+style.textContent += `
+/* Private visual alpha: only touch and navigation targets. */
+@media(max-width:600px){
+#gitl9:not(.collapsed)[data-skin] nav.g-site-nav{
+grid-template-columns:repeat(4,minmax(0,1fr))!important;
+grid-auto-rows:minmax(44px,auto)!important;gap:4px!important;
+overflow:visible!important;max-height:none!important
+}
+#gitl9:not(.collapsed)[data-skin] nav.g-site-nav button{
+min-height:44px!important;max-width:100%!important;font-size:11px!important;
+white-space:normal!important;line-height:1.2!important;
+overflow-wrap:anywhere!important;padding:6px 1px!important
+}
+#gitl9:not(.collapsed)[data-skin]>.head{min-height:52px!important}
+#gitl9:not(.collapsed)[data-skin]>.head .headtools [data-a="quick-play"],
+#gitl9:not(.collapsed)[data-skin]>.head .headtools [data-a="collapse"],
+#gitl9:not(.collapsed)[data-skin]>.head .headtools [data-a="quick-skin"]{
+min-width:44px!important;width:44px!important;
+min-height:44px!important;height:44px!important;flex:0 0 44px!important
+}
+#gitl9:not(.collapsed)[data-skin]>.head .headtools [data-a="quick-skin"]{
+display:inline-flex!important;align-items:center!important;justify-content:center!important;
+font-size:18px!important
+}
+#gitl9:not(.collapsed)[data-skin] .g-controls button{min-height:44px!important}
+#gitl9:not(.collapsed)[data-skin] select[data-skin]{min-height:44px!important}
+}
+`;
+style.textContent += `
+/* Integrated per-function UI alternatives. Same engine, no duplicate send path. */
+#gitl9:not(.collapsed)[data-ui-variant] .g-skin-nav{
+  display:block!important;order:2!important;margin:0 0 5px!important
+}
+#gitl9:not(.collapsed)[data-ui-variant] nav.g-site-nav{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  overflow:visible!important;max-height:none!important;gap:4px!important;padding:4px!important
+}
+#gitl9:not(.collapsed)[data-ui-variant] nav.g-site-nav button{
+  min-width:0!important;min-height:44px!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;line-height:1.15!important;font-size:10px!important
+}
+#gitl9:not(.collapsed):is([data-ui-variant="classic"],[data-ui-variant="drift"]) nav.g-site-nav{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important
+}
+#gitl9:not(.collapsed):is([data-ui-variant="classic"],[data-ui-variant="drift"]) nav.g-site-nav button[data-tab="aoa"]{
+  display:none!important
+}
+#gitl9:not(.collapsed) .g-variant-aoa{display:none!important}
+#gitl9:not(.collapsed):is([data-ui-variant="classic"],[data-ui-variant="drift"]) .g-variant-aoa{
+  display:block!important;width:100%;min-height:36px!important;text-align:left!important;
+  background:var(--g-panel)!important;border-color:var(--g-border)!important
+}
+#gitl9:not(.collapsed)[data-ui-variant="classic"] nav.g-site-nav button{
+  background:transparent!important;border-radius:5px!important
+}
+#gitl9:not(.collapsed)[data-ui-variant="classic"] nav.g-site-nav button.on{
+  background:var(--g-accent-bg)!important;border-color:var(--g-accent)!important
+}
+#gitl9:not(.collapsed)[data-ui-variant="drift"] nav.g-site-nav{
+  border-left:3px solid var(--g-accent)!important
+}
+#gitl9 .g-variant-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:3px 0 8px}
+#gitl9 .g-variant-row button{min-width:0;min-height:44px!important;font-size:10px;padding:4px 1px}
+#gitl9 .g-variant-drift{display:none;background:var(--g-panel);border:1px solid var(--g-border);padding:7px;border-radius:8px;margin:4px 0 8px}
+#gitl9[data-ui-variant="drift"] .g-variant-drift{display:block}
+#gitl9 .g-variant-drift label{display:flex;align-items:center;gap:5px;justify-content:space-between}
+#gitl9 .g-variant-drift input{width:55px!important;min-height:40px}
+#gitl9 .g-variant-drift button{min-height:44px;width:100%;margin:4px 0}
+#gitl9 .g-variant-export{background:var(--g-panel);border:1px solid var(--g-border);border-radius:8px;padding:6px;margin:5px 0}
+#gitl9 .g-variant-export label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#gitl9 .g-variant-export select{min-height:42px}
+#gitl9 .g-variant-export button{min-height:44px;width:100%;margin:5px 0}
+#gitl9 [data-g-acc="settings-variants"] select{min-height:44px}
+@media(max-width:600px){
+#gitl9:not(.collapsed)[data-ui-variant] nav.g-site-nav button{font-size:10px!important;min-height:44px!important}
+#gitl9 .g-variant-row button{min-height:44px!important}
+}
+`;
 document.documentElement.appendChild(style);
 const panel = document.createElement('div'); panel.id = 'gitl9'; (document.body || document.documentElement).appendChild(panel);
 function applyAppearance() {
@@ -3071,10 +3162,18 @@ function saveQueueDraft() { GM_setValue('v9.queueDraft',JSON.stringify(queueDraf
 function fitPanelViewport() {
   if(panelCollapsed){panel.style.maxHeight='';return;}
   const vv=window.visualViewport;
-  const bottom=Math.min(innerHeight,vv?vv.height+vv.offsetTop:innerHeight);
+  let bottom=Math.min(innerHeight,vv?vv.height+vv.offsetTop:innerHeight);
   let rect=panel.getBoundingClientRect();
+  if(placement!=='composer-row'&&placement!=='header-row'){
+    const editor=composer(), hostRect=editor?.getBoundingClientRect();
+    if(hostRect&&hostRect.width>0&&hostRect.height>0
+      &&rect.left<hostRect.right&&rect.right>hostRect.left
+      &&hostRect.top>rect.top+155&&hostRect.top<bottom){
+      bottom=Math.min(bottom,hostRect.top-10);
+    }
+  }
   if(rect.top>bottom-142){panel.style.top=Math.max(6,Math.floor(bottom-148))+'px';rect=panel.getBoundingClientRect();}
-  panel.style.maxHeight=Math.min(Math.max(130,Math.floor(bottom-rect.top-9)),Math.floor(bottom*.76))+'px';
+  panel.style.setProperty('max-height',Math.min(Math.max(130,Math.floor(bottom-rect.top-9)),Math.floor(bottom*.76))+'px','important');
 }
 let fitPending=false;
 function queueViewportFit() {
@@ -3268,6 +3367,7 @@ function render() {
   panel.classList.toggle('status-open',statusExpanded);
   panel.classList.toggle('clean-menu-open',cleanMenuOpen);
   panel.dataset.running=S.mode==='RUNNING'?'1':'0';
+  panel.dataset.uiVariant=uiVariant;
   const moreLabels={flow:'Flow',prompt:'Personas',aoa:'AoA',settings:'Setup'};
   const moreActive=!!moreLabels[S.tab];
   const markup = `
@@ -3275,7 +3375,7 @@ function render() {
     <div class="head drag" data-drag><span class="brand"><span class="g-orbit" data-live-orbit></span> GHOST <span class="g-version" aria-label="Ghost version">v${VER}</span> <span class="g-top-state" data-top-state>${esc(S.mode)}</span> <span class="g-aa-badge ${autoApproveOn?'is-on':''} ${aaLimited?'is-limited':''}" title="${esc(aaTitle)}">${aaLimited?'AA!':'AA'}</span></span><span class="headtools"><button data-a="quick-play" aria-label="Play Ghost">▶ <span class="g-play-word">Play</span></button><button data-a="quick-html" title="Save offline conversation HTML" aria-label="Save Chat HTML">↓ HTML</button><button data-a="quick-skin" title="Switch between three new layouts" aria-label="Next Ghost layout">◐</button><button data-a="quick-menu" aria-label="Sections">☰</button><button class="collapsebtn" data-a="collapse" aria-label="Minimize Ghost">−</button><span class="meta">${esc(HOST.id)} · ${VER}</span></span></div>
     <div class="g-nav-label">NAVIGATION</div>
     <div class="g-skin-nav"><button type="button" class="g-command-trigger" data-a="skin-nav-trigger" aria-expanded="${commandMenuOpen?'true':'false'}" aria-controls="gitl-skin-nav" aria-label="Choose Ghost section">◉ <b>${skinTabNames[S.tab]||'Run'}</b><span>▾</span></button><span class="g-command-count">7 sections</span>
-    <nav id="gitl-skin-nav" class="tabs g-site-nav" aria-label="Ghost sections"><button type="button" data-tab="play" class="${S.tab==='play'?'on':''}" aria-current="${S.tab==='play'?'page':'false'}">▶ Run</button><button type="button" data-tab="auto" class="${S.tab==='auto'?'on':''}" aria-current="${S.tab==='auto'?'page':'false'}">▤ Auto</button><button type="button" data-tab="flow" class="${S.tab==='flow'?'on':''}" aria-current="${S.tab==='flow'?'page':'false'}">⇢ Flow</button><button type="button" data-tab="prompt" class="${S.tab==='prompt'?'on':''}" aria-current="${S.tab==='prompt'?'page':'false'}">◈ Personas</button><button type="button" data-tab="aoa" class="${S.tab==='aoa'?'on':''}" aria-current="${S.tab==='aoa'?'page':'false'}">✧ AoA</button><button type="button" data-tab="export" class="${S.tab==='export'?'on':''}" aria-current="${S.tab==='export'?'page':'false'}">⇩ Export</button><button type="button" data-tab="settings" class="${S.tab==='settings'?'on':''}" aria-current="${S.tab==='settings'?'page':'false'}">⚙ Setup</button></nav></div>
+    <nav id="gitl-skin-nav" class="tabs g-site-nav" aria-label="Ghost sections"><button type="button" data-tab="play" class="${S.tab==='play'?'on':''}" aria-current="${S.tab==='play'?'page':'false'}">▶ Run</button><button type="button" data-tab="auto" class="${S.tab==='auto'?'on':''}" aria-current="${S.tab==='auto'?'page':'false'}">▤ Auto</button><button type="button" data-tab="flow" class="${S.tab==='flow'?'on':''}" aria-current="${S.tab==='flow'?'page':'false'}">⇢ Flow</button><button type="button" data-tab="prompt" class="${S.tab==='prompt'?'on':''}" aria-current="${S.tab==='prompt'?'page':'false'}">◈ Personas</button><button type="button" data-tab="aoa" class="${S.tab==='aoa'?'on':''}" aria-current="${S.tab==='aoa'?'page':'false'}">✧ AoA</button><button type="button" data-tab="export" class="${S.tab==='export'?'on':''}" aria-current="${S.tab==='export'?'page':'false'}">⇩ Export</button><button type="button" data-tab="settings" class="${S.tab==='settings'?'on':''}" aria-current="${S.tab==='settings'?'page':'false'}">⚙ Setup</button></nav><button type="button" class="g-variant-aoa" data-a="variant-aoa" aria-label="Open AoA capabilities">✧ AoA tools (all features)</button></div>
     <div class="status g-status" data-live-status>
       <div class="status-top"><b data-live-mode></b><span data-live-round></span><button data-a="status-toggle" aria-label="Expand or collapse status detail" title="Status details">▾</button></div>
       <div class="status-text" data-live-detail></div>
@@ -3286,6 +3386,14 @@ function render() {
     <div class="g-scroll" role="region" aria-label="Ghost controls" tabindex="0">
     <div class="pane ${S.tab==='play'?'show':''}" data-pane="play">
       <div class="g-pane-intro"><span class="g-pane-symbol" aria-hidden="true">▶</span><div><b>Run</b><span class="tiny">Your conversation controls</span></div></div>
+      <div class="g-variant-row" role="group" aria-label="Choose Ghost interface variant">
+        ${Object.entries(UI_VARIANTS).map(([id,name])=>'<button type="button" data-ui-pick="'+id+'" class="'+(uiVariant===id?'on':'')+'" title="'+esc(name)+'">'+(id==='classic'?'1 Classic':id==='drift'?'2 Drift Dock':'3 Modern')+'</button>').join('')}
+      </div>
+      <div class="g-variant-drift" aria-label="Legacy manual drift checkpoint">
+        <span class="tiny">Legacy drift checkpoint: manual ceiling using the existing engine</span>
+        <label>Max rounds <input data-drift-cap type="number" min="1" max="100" value="${S.max}"></label>
+        <button data-a="stage-reground" type="button" title="Stage a draft but never send">Stage reground draft (no Send)</button>
+      </div>
       ${quickStartOpen ? '<div class="helpbox"><b>Quick Start</b><br>1. Type your task in the chat.<br>2. Press ▶ Play.<br>3. Ghost continues only through the one-Send Play pathway.<br><button data-a="quick-done" style="margin-top:6px">Got it</button></div>' : ''}
       ${helpOpen ? '<div class="helpbox"><b>What the controls do</b><br><b>Play</b> starts/resumes Ghost. <b>Stop</b> stops Ghost automation. <b>Page</b> reloads the host page. <b>Top</b> finds the first loaded prompt and loads older history when possible. <b>AoA</b> chooses external protocols. <b>Export</b> saves the conversation. <b>Settings</b> changes appearance only.</div>' : ''}
       <div class="g-action-well"><div class="g-section-label">RUN CONTROLS</div><div class="row transport g-controls" role="group" aria-label="Ghost run controls"><button class="on" data-a="play">▶ Play</button><button data-a="pause">Ⅱ Pause</button><button class="stop" data-a="stop">■ End</button><button data-a="top" ${S.mode==='RUNNING'||S.sending||S.watchdogBusy||S.topBusy?'disabled':''}>↑ Top</button></div></div>
@@ -3345,6 +3453,11 @@ function render() {
       <div class="g-export-methods" role="group" aria-label="Choose an independent export recovery method">
       <button type="button" data-a="field-check" title="One tap: test API export and download privacy-safe counts; no transcript, no auto scroll">Field check (75s max)</button>
       <button data-export-engine="auto" class="on" title="Try two fast archive readers; page scanning is optional">⇩ Export conversation</button>
+      <div class="g-variant-export"><label>Reader variant
+        <select data-export-variant aria-label="Preferred export reader">${Object.entries(EXPORT_VARIANTS).map(([id,name])=>'<option value="'+id+'" '+(exportVariant===id?'selected':'')+'>'+esc(name)+'</option>').join('')}</select></label>
+        <button type="button" data-a="export-preferred">Save with selected reader</button>
+        <div class="tiny">If one reader fails, choose another. Partial history remains labeled partial.</div>
+      </div>
       <details class="g-accordion g-export-diagnostic" data-g-acc="export-methods"><summary>Diagnostic readers</summary><button data-export-engine="1" title="Read paginated ChatGPT history">Export 1</button>
       <button data-export-engine="2" title="Read original ChatGPT conversation tree">Export 2</button>
       <button data-export-engine="3" title="Scroll conversation and collect messages">Scroll</button></details></div>
@@ -3370,6 +3483,11 @@ function render() {
     </div>
     <div class="pane ${S.tab==='settings'?'show':''}" data-pane="settings">
       <div class="g-pane-intro"><span class="g-pane-symbol" aria-hidden="true">⚙</span><div><b>Setup</b><span class="tiny">Appearance and preferences</span></div></div>
+      <details class="g-accordion" data-g-acc="settings-variants" open><summary>Variants · choose per function</summary>
+        <label>Interface <select data-ui-variant aria-label="Ghost interface variant">${Object.entries(UI_VARIANTS).map(([id,name])=>'<option value="'+id+'" '+(uiVariant===id?'selected':'')+'>'+esc(name)+'</option>').join('')}</select></label>
+        <label>Export reader <select data-export-variant aria-label="Preferred export reader">${Object.entries(EXPORT_VARIANTS).map(([id,name])=>'<option value="'+id+'" '+(exportVariant===id?'selected':'')+'>'+esc(name)+'</option>').join('')}</select></label>
+        <div class="tiny">Position choices are below. Play has one safe Send path; uncertain Send pauses without automatic retries.</div>
+      </details>
       <details class="g-accordion" data-g-acc="settings-approval"><summary>Approval controls · ${autoApproveOn?'AUTO ON':approvalWatchOn?'WATCH ON':'OFF'}</summary>
       <label><input type="checkbox" data-approval-watch ${approvalWatchOn?'checked':''}>Detect tool permission requests</label>
       <label class="row">Auto-Approve delay (seconds) <input type="number" data-approval-delay min="0" max="30" step="1" value="${approvalDelaySeconds}" style="width:70px" aria-label="Auto-Approve delay seconds"></label>
@@ -3377,7 +3495,7 @@ function render() {
       <div class="tiny">Auto-Approve ON/OFF is in the Auto tab. Detected: ${approvalSeenCount} · Clicks attempted: ${approvalClickCount}.</div>
       </details>
       <details class="g-accordion" data-g-acc="settings-look" open><summary>Appearance</summary>
-      <div class="row"><label style="display:block"><span class="tiny">Skin</span><select data-skin style="width:100%;margin-top:3px">${ACTIVE_UI_SKINS.map(id=>{const s=SKINS[id];return [id,s];}).map(([id,s])=>'<option value="'+id+'" '+(skinId===id?'selected':'')+'>'+esc(ACTIVE_SKIN_NAMES[id])+'</option>').join('')}</select></label></div>
+      <div class="row"><label style="display:block"><span class="tiny">Skin</span><select data-skin style="width:100%;margin-top:3px"><optgroup label="Layouts & current choices">${BASE_UI_SKINS.map(id=>{const s=SKINS[id];return '<option value="'+id+'" '+(skinId===id?'selected':'')+'>'+esc(ACTIVE_SKIN_NAMES[id]||('Legacy color - '+s.name))+'</option>';}).join('')}</optgroup><optgroup label="Legacy color themes (alpha)">${LEGACY_UI_SKINS.map(id=>{const s=SKINS[id];return '<option value="'+id+'" '+(skinId===id?'selected':'')+'>'+esc(ACTIVE_SKIN_NAMES[id]||('Legacy color - '+s.name))+'</option>';}).join('')}</optgroup></select></label></div>
       <div class="tiny">Accent</div>
       <div class="swatches">${Object.entries(ACCENTS).map(([id,color])=>'<button data-accent="'+id+'" class="'+(accentId===id?'on':'')+'" title="'+id+'" style="'+(color?'background:'+color:'')+'">'+(id==='auto'?'A':'')+'</button>').join('')}</div>
       </details><details class="g-accordion" data-g-acc="settings-position"><summary>Position &amp; attachment</summary>
@@ -3425,6 +3543,28 @@ function render() {
   panel.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => { if (S.mode==='RUNNING') return; runMode=btn.dataset.mode; GM_setValue('v9.runMode',runMode); render(); }));
   panel.querySelectorAll('[data-posture-btn]').forEach(btn => btn.addEventListener('click', () => { postureId=POSTURES[btn.dataset.postureBtn]?btn.dataset.postureBtn:'standard'; GM_setValue('v9.posture',postureId); render(); }));
   panel.querySelector('[data-skin-posture]')?.addEventListener('change',e=>{postureId=POSTURES[e.target.value]?e.target.value:'standard';GM_setValue('v9.posture',postureId);render();});
+  const chooseUiVariant=id=>{uiVariant=UI_VARIANTS[id]?id:'modern';GM_setValue('v9.uiVariant',uiVariant);render();};
+  panel.querySelectorAll('[data-ui-pick]').forEach(b=>b.addEventListener('click',()=>chooseUiVariant(b.dataset.uiPick)));
+  panel.querySelector('[data-ui-variant]')?.addEventListener('change',e=>chooseUiVariant(e.target.value));
+  panel.querySelector('[data-a="variant-aoa"]')?.addEventListener('click',()=>{S.tab='aoa';render();});
+  panel.querySelectorAll('[data-export-variant]').forEach(select=>select.addEventListener('change',event=>{
+    exportVariant=EXPORT_VARIANTS[event.target.value]?event.target.value:'auto';
+    GM_setValue('v9.exportVariant',exportVariant);render();
+  }));
+  panel.querySelector('[data-a="export-preferred"]')?.addEventListener('click',()=>doExport(exportFormat,exportVariant));
+  panel.querySelector('[data-drift-cap]')?.addEventListener('change',e=>{
+    if(S.mode==='RUNNING'||S.sending){S.detail='Pause before adjusting the drift checkpoint.';render();return;}
+    S.max=Math.max(1,Math.min(100,Number(e.target.value)||25));GM_setValue('v9.max',S.max);render();
+  });
+  panel.querySelector('[data-a="stage-reground"]')?.addEventListener('click',async()=>{
+    if(S.mode==='RUNNING'||S.sending||S.uncertain){S.detail='Stop or resolve the prior Send first.';render();return;}
+    const el=composer();
+    if(!el||nodeText(el).trim()){S.detail='Clear the unsent draft before staging a reground prompt.';render();return;}
+    try{const staged=await setComposerText(regroundPrompt());
+      S.detail=staged.ok?'Reground draft staged, not sent.':'Could not stage reground draft.';}
+    catch(e){S.detail='Draft stage failed without sending.';}
+    render();
+  });
   panel.querySelector('[data-a="quick-play"]')?.addEventListener('click',()=>play().catch(e=>fail('PLAY',String(e?.message||e))));
   panel.querySelector('[data-a="quick-html"]')?.addEventListener('click',()=>doExport('html'));
   panel.querySelector('[data-a="quick-skin"]')?.addEventListener('click',()=>{
