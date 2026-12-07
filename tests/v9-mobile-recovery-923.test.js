@@ -4,10 +4,11 @@ const src=fs.readFileSync(path.join(__dirname,'..','ghost-in-the-loop.user.js'),
 const take=(start,end)=>{const a=src.indexOf(start),b=src.indexOf(end,a+start.length);if(a<0||b<0)throw Error(start);return src.slice(a,b)};
 test('exactly five visible skins retain all historical palette implementations',()=>{
  const candidates=["edge-rail","ghostwave","micro-edge","tab-popover","peek-sheet"];
- const ids=src.match(/ACTIVE_UI_SKINS=Object.freeze\((\[[^\]]+\])\)/);
+ const ids=src.match(/BASE_UI_SKINS=Object.freeze\((\[[^\]]+\])\)/);
  expect(ids).toBeTruthy();
  expect(ids[1]).toContain('ghostwave');
  expect(ids[1]).toContain('edge-rail');
+ expect(src).toContain('const ACTIVE_UI_SKINS=Object.freeze([...BASE_UI_SKINS,...LEGACY_UI_SKINS])');
  expect(src).toContain("const SKINS = Object.freeze({");
  expect(src).toContain("ghostdock:{ name:'Ghostwave Compact'");
  expect(candidates).toHaveLength(5);
