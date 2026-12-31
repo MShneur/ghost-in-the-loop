@@ -14,7 +14,7 @@
 
 ## Mandatory reads and authority
 
-The worker read the canonical private project maker v1.1 first, then canonical Ghost state, Round-9 plan, task prompts, evidence contract, succession rule, deferred queue, the explicit `2026-08-07-release-pressure.md` directive, Round-9 supervisor evidence, Round-7 candidate identity, BUILD-IDENTITY tooling, base-certification tooling, package scripts and ordinary CI workflow.
+The worker read the canonical private-project maker v1.1 first, then canonical Ghost state, Round-9 plan, task prompts, evidence contract, succession rule, deferred queue, the explicit `2026-08-07-release-pressure.md` directive, Round-9 supervisor evidence, Round-7 candidate identity, BUILD-IDENTITY tooling, base-certification tooling, package scripts and ordinary CI workflow.
 
 The release-pressure directive remains controlling authority. Bounded R4 and R5 certifications are accepted only at their recorded scopes. R6 read-only live inspection remains authorized when a functioning carrier exists, but exact current live ChatGPT/Claude structural insertion is still not certified. Missing live capture is not a blanket blocker on this deterministic package artifact.
 

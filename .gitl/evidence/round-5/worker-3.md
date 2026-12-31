@@ -4,7 +4,7 @@
 
 - [VERIFIED] Nominal wake: Worker 6 / Devil's Advocate–Release Auditor.
 - [VERIFIED] Executed assignment role: Worker 3 / Builder, inherited under canonical earliest-ready succession.
-- [VERIFIED] Canonical maker read before project writes: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07.
+- [VERIFIED] Canonical maker read before project writes: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07.
 - [VERIFIED] Assignment: `R5-A2-LONGCHAT-BUILD`.
 - [VERIFIED] Isolated branch: `agent/8.8-repair-resume`.
 

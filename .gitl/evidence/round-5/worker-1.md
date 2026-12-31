@@ -14,13 +14,13 @@
 - Starting head: `a348cadb125a18712f11ea6de02d2a22233736b6`
 - Lease state at start: none
 - Lease claim commit: `8495cdf395d66c080f5d25eaa9b6aebc88432fe5`
-- Dependencies: Round-4 `R4-A5-LIFECYCLE-AUDIT` accepted the bounded lifecycle objective. Human review of whether to accept or reopen that bounded certification remained pending, but the latest canonical private project maker makes that question local by default rather than a global roadmap freeze.
+- Dependencies: Round-4 `R4-A5-LIFECYCLE-AUDIT` accepted the bounded lifecycle objective. Human review of whether to accept or reopen that bounded certification remained pending, but the latest canonical private-project maker makes that question local by default rather than a global roadmap freeze.
 - Active conflicting workflow: none observed for the starting head.
 - Deferred queue at start: `.gitl/deferred-questions.md` absent.
 
 ## Step Performed
 
-Applied the latest canonical private project ChatGPT Automation Maker before project work, then reconciled the Ghost control plane with its Policy B local-human-gate rule without changing product behavior.
+Applied the latest canonical private-project ChatGPT Automation Maker before project work, then reconciled the Ghost control plane with its Policy B local-human-gate rule without changing product behavior.
 
 1. Preserved Round-4 lifecycle certification exactly at the evidence level accepted by its independent audit. No physical Android, Firefox-Android/GeckoView, real browser-scheduler freeze/discard, or calibrated low-end performance claim was promoted.
 2. Created `.gitl/deferred-questions.md` with `DQ-R4-LIFECYCLE-REVIEW`, recording the accept-vs-reopen human decision, evidence, dissent, consequences, reversible default, and unblock condition.
@@ -31,9 +31,9 @@ Applied the latest canonical private project ChatGPT Automation Maker before pro
 ## Research Sources
 
 ### Canonical orchestration evidence
-- `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`: canonical v1.0 (2026-08-07). Human decisions are local by default; earliest-ready succession overrides timer number; no executable work may be replaced by idle research; one bounded step must end in a durable handoff.
-- `a-private-repository:kernel/EVIDENCE_COMPETITIVE_DECISION_PROTOCOL.md`: consequential choices should preserve materially different candidates and run cheap discriminating tests before narrowing.
-- `a-private-repository:agent-bridge/AGENT_BRIDGE.md` plus live `Agents-of-AI/AoA-QUICK-PROMPT.md`: reusable expert lenses are resolved dynamically rather than hardcoded.
+- `private-project:automation-policy`: canonical v1.0 (2026-08-07). Human decisions are local by default; earliest-ready succession overrides timer number; no executable work may be replaced by idle research; one bounded step must end in a durable handoff.
+- `private-project:evidence-review-policy`: consequential choices should preserve materially different candidates and run cheap discriminating tests before narrowing.
+- `private-project:coordination-policy` plus live `Agents-of-AI/AoA-QUICK-PROMPT.md`: reusable expert lenses are resolved dynamically rather than hardcoded.
 
 ### Repository hot-path evidence
 - `ghost-in-the-loop.user.js` defines `ANSWER_SCAN_LIMIT = 48`, but `_collectAnswerCandidates()` executes `document.querySelectorAll(sel)` for each assistant selector before slicing to the final 48 matches. The cap limits later processing, not selector enumeration cost.

@@ -15,11 +15,11 @@
 - Dependencies: `R5-SUPERVISOR-PLAN:submitted` satisfied.
 - Earliest ready assignment: `R5-A1-LONGCHAT-BASELINE`.
 - Active conflicting workflow before claim: none observed for the inspected starting head.
-- Deferred human question: `DQ-R4-LIFECYCLE-REVIEW` remains local under canonical private project Policy B and does not block independent reversible `LONG-CHAT-PERF` work.
+- Deferred human question: `DQ-R4-LIFECYCLE-REVIEW` remains local under canonical private-project Policy B and does not block independent reversible `LONG-CHAT-PERF` work.
 
 ## Step Performed
 
-Applied the latest canonical private project automation maker before project work, claimed the shared lease, then established a deterministic production-path long-chat correctness/performance baseline before any product optimization.
+Applied the latest canonical private-project automation maker before project work, claimed the shared lease, then established a deterministic production-path long-chat correctness/performance baseline before any product optimization.
 
 The benchmark loads the real `ghost-in-the-loop.user.js` against the ChatGPT platform adapter and synthesizes histories of 180, 500, 1000, and 2000 assistant turns. Every size contains an older HALT marker, a nested assistant duplicate, a newest visible unfinished response, and a later hidden PROCEED decoy. The fixture instruments `Document.prototype.querySelectorAll` and read-only Ghost observation paths while counting any submit/click/input/keydown actuation.
 

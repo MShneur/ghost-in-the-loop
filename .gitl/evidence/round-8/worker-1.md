@@ -11,7 +11,7 @@
 - Isolated branch: `agent/8.8-repair-resume`
 - Inspected handoff head: `c3cd41b89914e3a5a9f299c57f2d271973100567`
 - Lease claim commit: `7bf75807870f3a7dc5b204194de0766eb695508b`
-- Canonical maker: private project `CHATGPT_AUTOMATION_MAKER.md`, v1.1.
+- Canonical maker: the private project `automation-policy`, v1.1.
 
 ## State Read
 

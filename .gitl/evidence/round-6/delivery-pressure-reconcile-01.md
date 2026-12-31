@@ -30,7 +30,7 @@ It explicitly:
 6. triggers a delivery-pressure checkpoint after repeated research-only wakes.
 
 ## Canonical Maker Version Check
-The canonical maker was fetched first from `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`. The retrievable canonical file identifies itself as **v1.0 dated 2026-08-07**. A repository search for `Delivery-Pressure Checkpoint` in private project returned no result.
+The canonical maker was fetched first from `private-project:automation-policy`. The retrievable canonical file identifies itself as **v1.0 dated 2026-08-07**. A repository search for `Delivery-Pressure Checkpoint` in the private project returned no result.
 
 The user directive refers to maker **v1.1**, but that version was not retrievable at the canonical path during this wake. I therefore do **not** claim v1.1 was loaded. The delivery-pressure checkpoint is applied here under the newer explicit project-local user directive, while all non-conflicting v1.0 maker liveness, lease, safety, evidence, and handoff rules remain in force. Future wakes must re-read the canonical maker and adopt v1.1 if/when it becomes retrievable.
 
@@ -114,7 +114,7 @@ This wake reconciled control-plane state only. No product source was changed.
 - No live selector or insertion position invented.
 
 ## Risks and Limits
-- Canonical maker v1.1 is referenced by the user directive but was not retrievable at the canonical private project path during this wake. The explicit directive is therefore the authority for the delivery-pressure checkpoint until the maker file catches up.
+- Canonical maker v1.1 is referenced by the user directive but was not retrievable at the canonical private-project path during this wake. The explicit directive is therefore the authority for the delivery-pressure checkpoint until the maker file catches up.
 - The exact current ChatGPT composer action row and Blue insertion slot remain UNKNOWN.
 - Deterministic prototype success will not certify live ChatGPT, physical Android, WebView, GeckoView, real IMEs, or assistive-technology mappings.
 - The project-local orchestration README still contains obsolete `review-after-round` language; DOCS-RECONCILIATION remains required.

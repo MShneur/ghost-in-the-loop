@@ -16,4 +16,4 @@ Source-derived skin names `ghostwave` (Ghostwave) and `ghostdock` (Ghostwave Com
 - No transport, approval, permissions, or host DOM insertion path changed. Existing `data-placement` only mirrors the selected positioning choice into a CSS selector for the compact skin; the five actual placement handlers remain the existing ones.
 - No invented Queue mode or Auto-Approve switch on Run; neither skin silently moves the panel when selected.
 - To revert appearance, choose Setup → Skin → Classic or Setup → Reset look.
-- No GitHub-hosted Actions invoked; all supplied test receipts derive from local Oracle shell and isolated checkout.
+- No GitHub-hosted Actions invoked; all supplied test receipts derive from shell on a private test server and isolated checkout.

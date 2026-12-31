@@ -1,5 +1,7 @@
 # 👻 Ghost in the Loop 9.0.28
 
+Ghost in the Loop is a browser userscript and Firefox extension that works alongside you in AI chat websites, helping you automate repetitive steps and organize your workflows. Press Play to continue a conversation when the AI reaches a control marker, send a queue of prompts in order, follow a step-by-step roadmap, or run a fixed workflow with optional pauses. You can also switch personas and export conversations as Markdown or JSON to save them or move them to another AI.
+
 Ghost is a **mechanical relay with a rich control shell**. The AI owns reasoning, planning, committees, and decisions.
 
 > **Everything may influence the prompt. Only Play may influence Send.**

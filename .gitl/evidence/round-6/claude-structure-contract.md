@@ -9,7 +9,7 @@
 - Program: `MOBILE-SHELL-STRUCTURAL`
 - Started at: `2026-08-07T21:54:30Z`
 - Finished at: `2026-08-07T22:02:12Z`
-- Canonical maker observed first: private project `CHATGPT_AUTOMATION_MAKER.md` v1.1
+- Canonical maker observed first: the private project `automation-policy` v1.1
 - User authority: `.gitl/user-directives/2026-08-07-release-pressure.md`
 
 ## State Read

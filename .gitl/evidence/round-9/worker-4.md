@@ -17,7 +17,7 @@
 - Lease holder: `scheduled-successor-r9-a2-package-redteam-04`
 - Dependencies: `R9-A1-PACKAGE-CHECKSUM-BUILD:submitted`
 
-The canonical private project maker v1.1 was read before Ghost repository work. Canonical state, Round-9 plan, orchestration/task/evidence/succession rules, deferred questions, the explicit release-pressure directive, Round-9 supervisor and A1 evidence, Round-7 candidate identity/final identity audit, and Round-8 docs audit were then read.
+The canonical private-project maker v1.1 was read before Ghost repository work. Canonical state, Round-9 plan, orchestration/task/evidence/succession rules, deferred questions, the explicit release-pressure directive, Round-9 supervisor and A1 evidence, Round-7 candidate identity/final identity audit, and Round-8 docs audit were then read.
 
 The explicit user directive remains controlling authority: bounded Round-4 and Round-5 certifications are accepted only with their recorded limits; Round-6 read-only authenticated inspection is authorized when a functioning carrier exists while exact current live ChatGPT/Claude insertion remains uncertified; missing live capture is not a blanket blocker on deterministic package certification; publication remains forbidden.
 
@@ -105,7 +105,7 @@ Final independent mutant result: **PASS; no required mutant survived.**
 
 ## Research Sources
 - No external research. Exact repository identity, downloaded CI artifacts, ordinary CI, and independent falsification were more probative than another research wake.
-- Canonical authority: private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
+- Canonical authority: the private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
 - Repository evidence: `.gitl/evidence/round-9/worker-1.md`, `.gitl/evidence/round-9/worker-3.md`, `.gitl/evidence/round-7/candidate-identity.json`, `.gitl/evidence/round-7/worker-6-final-audit.md`, `.gitl/evidence/round-8/worker-6.md`.
 
 ## Changes

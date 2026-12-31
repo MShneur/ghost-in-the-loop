@@ -11,7 +11,7 @@
 
 ## State and authority read
 
-The canonical private project maker v1.1 was read before Ghost work. The canonical Ghost state, round plan, orchestration/task prompt, succession rule, evidence contract, deferred-question queue, explicit `2026-08-07-release-pressure.md` directive, and Round-6 final audit retry were re-read.
+The canonical private-project maker v1.1 was read before Ghost work. The canonical Ghost state, round plan, orchestration/task prompt, succession rule, evidence contract, deferred-question queue, explicit `2026-08-07-release-pressure.md` directive, and Round-6 final audit retry were re-read.
 
 The controlling limits remain unchanged:
 

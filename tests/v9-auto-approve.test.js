@@ -16,7 +16,7 @@ function boot(delay=0) {
   return {w,p,doc:w.document,close:()=>w.close()};
 }
 const sleep=(w,ms=120)=>new Promise(resolve=>w.setTimeout(resolve,ms));
-const addCard=(doc,title='private Mago wants to use private project private mcp to run Oracle Chat File Status.')=>{
+const addCard=(doc,title='Alex Example wants to use a private project connector to run Check File Status.')=>{
   const c=doc.createElement('section');
   c.innerHTML='<h3>'+title+'</h3><div><button>Cancel</button><button>Approve</button></div>';
   doc.body.appendChild(c);

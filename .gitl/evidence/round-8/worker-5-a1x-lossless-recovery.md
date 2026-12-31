@@ -12,7 +12,7 @@
 
 ## Mandatory authority and evidence read
 
-The canonical private project maker v1.1 was fetched first. Canonical Ghost state, round plan, task prompts, evidence contract, succession rule, orchestration README, deferred-question queue, the explicit 2026-08-07 release-pressure directive, Round-8 supervisor/A1 evidence, prior A1X carrier evidence, and `docs/RELEASE-CANDIDATE-8.8.md` were then read before assignment mutation.
+The canonical private-project maker v1.1 was fetched first. Canonical Ghost state, round plan, task prompts, evidence contract, succession rule, orchestration README, deferred-question queue, the explicit 2026-08-07 release-pressure directive, Round-8 supervisor/A1 evidence, prior A1X carrier evidence, and `docs/RELEASE-CANDIDATE-8.8.md` were then read before assignment mutation.
 
 The controlling boundaries remain: bounded Round-4 and Round-5 acceptance; Round-6 read-only live inspection authorized but live structural binding still uncertified; deterministic release-path work remains eligible without live capture; research is lower priority while executable release work exists; and publication remains forbidden.
 

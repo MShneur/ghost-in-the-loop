@@ -6,7 +6,7 @@
 - Intended role: Devil's Advocate / release auditor
 - Assignment ID: `R5-A5-LONGCHAT-AUDIT`
 - Program: `LONG-CHAT-PERF`
-- Canonical maker: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07
+- Canonical maker: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07
 - Starting isolated-branch head before lease claim: `095ab6722e3aa2b84533bff0378996152230c055`
 - Lease claim commit: `1c71812f89c1948a885037f2902603f397b85f2e`
 - Lease holder: `scheduled-agent-6-longchat-auditor`
@@ -16,7 +16,7 @@
 - A1, A2X, A3, and A4 dependencies were submitted and bound to exact GitHub evidence before audit.
 - `DQ-R4-LIFECYCLE-REVIEW` remains a local deferred human question and does not block this reversible independent audit.
 - No valid competing lease existed at the inspected starting head. Canonical state recorded `lease: null` before the claim.
-- The latest canonical private project maker was read before project work. Its Policy B local-human-gate rule and earliest-ready succession rule govern this audit; the older project-local global review-freeze prose remains documentation drift rather than an execution stop.
+- The latest canonical private-project maker was read before project work. Its Policy B local-human-gate rule and earliest-ready succession rule govern this audit; the older project-local global review-freeze prose remains documentation drift rather than an execution stop.
 
 ## Audit Method
 The audit did not accept predecessor summaries at face value. It independently checked four evidence layers:

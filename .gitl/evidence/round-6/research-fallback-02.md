@@ -8,7 +8,7 @@
 - Program: `MOBILE-SHELL-STRUCTURAL`
 - Started at: 2026-08-07T14:09:27Z
 - Finished at: 2026-08-07T14:16:10Z
-- Canonical maker: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07
+- Canonical maker: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07
 
 ## State Read
 - Branch: `agent/8.8-repair-resume`

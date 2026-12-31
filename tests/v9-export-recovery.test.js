@@ -7,7 +7,7 @@ if(start<0||end<0)throw Error('Recovery utilities not present');
 const functions=source.slice(start,end);
 function harness(){
  const dom=new JSDOM('<html><body><main></main></body></html>',{url:'https://chatgpt.com/c/12345678-1234-1234-1234-123456789abc',pretendToBeVisual:true});
- const w=dom.window;let name='My export · ChatGPT',project='private project';
+ const w=dom.window;let name='My export · ChatGPT',project='Example Project';
  const ctx={document:w.document,window:w,HOST:{id:'chatgpt'},vaultProjectId:'p',ProjectVault:{get:()=>({name:project})},chatgptId:()=> '12345678-1234-1234-1234-123456789abc',perplexitySlug:()=>'',Date,Number,sleep:async()=>{},trustedHTML:s=>s,EXPORT_PATIENCE_MS:900000,setInterval,clearInterval};
  Object.defineProperty(w.document,'title',{get:()=>name,set:v=>{name=v},configurable:true});
  vm.createContext(ctx);vm.runInContext(functions,ctx);
@@ -17,7 +17,7 @@ describe('recover conversation controller and identifying filenames',()=>{
  test('default filename has product, platform, project, readable title, unique id and timestamp',()=>{
   const t=harness();try{
     const name=t.ctx.exportFileName({partial:false,capturedAt:'2026-10-18T19:22:13.222Z'},'md');
-    for(const x of ['GITL','ChatGPT','private project','My export','123456789abc','2026-10-18_19-22-13','FULL.md'])expect(name).toContain(x);
+    for(const x of ['GITL','ChatGPT','Example Project','My export','123456789abc','2026-10-18_19-22-13','FULL.md'])expect(name).toContain(x);
   }finally{t.close()}
  });
  test('partial filename cannot masquerade as full',()=>{

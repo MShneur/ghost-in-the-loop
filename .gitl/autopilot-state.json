@@ -21,7 +21,7 @@
   "evidenceContractLocation": ".gitl/orchestration/evidence-contract.md",
   "evidenceRoot": ".gitl/evidence",
   "deferredQuestionQueue": ".gitl/deferred-questions.md",
-  "makerAuthority": "a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md",
+  "makerAuthority": "private-project:automation-policy",
   "agentSuccessionRule": ".gitl/orchestration/agent-succession-rule.md",
   "mandatoryReads": [
     ".gitl/orchestration/task-prompts.md",

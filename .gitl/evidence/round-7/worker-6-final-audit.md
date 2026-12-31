@@ -15,7 +15,7 @@
 
 ## State Read
 
-The canonical private project maker v1.1 was read before Ghost repository work. I then re-read canonical state, the Round-7 plan, orchestration README, universal task prompt, evidence contract, succession rule, deferred-question queue, explicit `2026-08-07-release-pressure.md` directive, and all A4-mandatory Round-7 evidence.
+The canonical private-project maker v1.1 was read before Ghost repository work. I then re-read canonical state, the Round-7 plan, orchestration README, universal task prompt, evidence contract, succession rule, deferred-question queue, explicit `2026-08-07-release-pressure.md` directive, and all A4-mandatory Round-7 evidence.
 
 Controlling authority remains unchanged:
 

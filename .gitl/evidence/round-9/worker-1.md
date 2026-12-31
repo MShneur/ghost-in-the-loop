@@ -17,7 +17,7 @@
 - Lease expiry: `2026-08-08T13:02:33Z`
 - Dependencies: `R8-A2-DOCS-REDTEAM-AUDIT:accepted`; BUILD-IDENTITY and dependency disposition accepted at their bounded non-published scopes; R4/R5 bounded reviews accepted by explicit delegated user authority; R6 read-only live inspection authorized while actual current live capture remains not obtained.
 
-The canonical private project maker v1.1 was read before Ghost repository work. Current state, Round-9 plan, orchestration/task rules, succession rule, evidence contract, deferred-question queue, explicit release-pressure directive, Round-8 docs audit, Round-7 final identity audit, Round-7 dependency audit, machine-readable candidate identity, and the 8.8 release-candidate evidence boundary were then re-read.
+The canonical private-project maker v1.1 was read before Ghost repository work. Current state, Round-9 plan, orchestration/task rules, succession rule, evidence contract, deferred-question queue, explicit release-pressure directive, Round-8 docs audit, Round-7 final identity audit, Round-7 dependency audit, machine-readable candidate identity, and the 8.8 release-candidate evidence boundary were then re-read.
 
 ## Step Performed
 
@@ -123,7 +123,7 @@ All observed non-timing E2E safety/structural/lifecycle/routing assertions passe
 
 ## Research Sources
 - No external research was needed. Repository implementation/evidence and exact GitHub Actions results were more probative than another research wake.
-- Canonical authority: private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
+- Canonical authority: the private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
 - Package primitives: `scripts/certify-extension.js`, `scripts/build-identity.js`, `package.json`, `.github/workflows/test.yml`.
 - Identity and prior audits: `.gitl/evidence/round-7/candidate-identity.json`, `.gitl/evidence/round-7/worker-6-final-audit.md`, `.gitl/evidence/round-7/worker-6-dependency-audit.md`, `.gitl/evidence/round-8/worker-6.md`, `docs/RELEASE-CANDIDATE-8.8.md`.
 

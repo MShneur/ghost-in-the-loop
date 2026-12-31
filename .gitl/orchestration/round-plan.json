@@ -15,7 +15,7 @@
     {"worker":5,"minute":40,"role":"mobile-browser-accessibility-performance"},
     {"worker":6,"minute":50,"role":"devils-advocate-release-auditor"}
   ],
-  "makerAuthority": "a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md",
+  "makerAuthority": "private-project:automation-policy",
   "deferredQuestionQueue": ".gitl/deferred-questions.md",
   "planningPolicy": {
     "supervisorOwnsOfficialRoadmap": true,

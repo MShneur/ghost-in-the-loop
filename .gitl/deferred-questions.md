@@ -1,6 +1,6 @@
 # Ghost Deferred Human Questions
 
-This queue follows the canonical private project Automation Maker Policy B: human decisions are local by default. A deferred item blocks only the affected decision and truly dependent irreversible actions; independent dependency-safe work and bounded research continue.
+This queue follows the canonical private-project Automation Maker Policy B: human decisions are local by default. A deferred item blocks only the affected decision and truly dependent irreversible actions; independent dependency-safe work and bounded research continue.
 
 The explicit user directive `.gitl/user-directives/2026-08-07-release-pressure.md` resolved the three previously deferred ordinary engineering decisions through delegated expert review. Historical options and evidence remain below for auditability.
 

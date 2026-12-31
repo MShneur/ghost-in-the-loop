@@ -4,7 +4,7 @@
 - Round: 6
 - Assignment: `R6-A2X-MOBILE-SHELL-PROTOTYPE-VERIFY`
 - Executed role: successor builder/test-verifier with release-pressure and independent-runtime lens
-- Canonical maker: private project `CHATGPT_AUTOMATION_MAKER.md` v1.1, read first
+- Canonical maker: the private project `automation-policy` v1.1, read first
 - User directive: `.gitl/user-directives/2026-08-07-release-pressure.md`
 - Candidate: `64b2dd1792e3fb59331ea3f2fc72efb32ae0f3ec`
 - Branch inspected before execution: `agent/8.8-repair-resume`

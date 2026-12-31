@@ -15,7 +15,7 @@
 - Lease claim commit: `0cb75a1db0f0a144c3af1f7e75a848310c8d8c9e`
 - Lease holder: `scheduled-agent-6-longchat-redteam-successor`
 - Dependencies: `R5-A2X-LONGCHAT-BUILD-EXEC:submitted`
-- Maker authority read first: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07.
+- Maker authority read first: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07.
 - Deferred queue read: `DQ-R4-LIFECYCLE-REVIEW` remains local to Round 4 and does not block LONG-CHAT-PERF.
 
 ## Step Performed

@@ -19,7 +19,7 @@
 - Assignment dependency: `R5-A3-LONGCHAT-REDTEAM:submitted-or-blocked`; A3 was submitted with exact-head PASS evidence.
 - Before claim, canonical state recorded `lease: null`; no open PR from `agent/8.8-repair-resume` and no PR-visible workflow run on the prior handoff head indicated conflicting work.
 - Deferred human question `DQ-R4-LIFECYCLE-REVIEW` remains local to the completed Round-4 lifecycle program and does not block independent reversible Round-5 work.
-- Canonical maker authority read first: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`.
+- Canonical maker authority read first: `private-project:automation-policy`.
 
 ## Step Performed
 Added one test-only long-chat mobile/cross-browser fixture at `tests/e2e/long-chat/lifecycle-mobile-perf.spec.js` and executed it on an exact guarded isolated-branch head under both configured `chromium-mobile` and `firefox` Playwright projects.

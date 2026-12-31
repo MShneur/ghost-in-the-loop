@@ -7,7 +7,7 @@
 - Executed role: successor CI-hygiene coordination repair with release-auditor lens
 - Assignment ID: `R6-XA5YW-CARRIER-CLEANUP`
 - Program: `MOBILE-SHELL-STRUCTURAL`
-- Canonical maker: private project `CHATGPT_AUTOMATION_MAKER.md` v1.1
+- Canonical maker: the private project `automation-policy` v1.1
 - User authority: `.gitl/user-directives/2026-08-07-release-pressure.md`
 
 ## State Read

@@ -17,7 +17,7 @@
 - Lease expiry: `2026-08-08T13:58:55Z`
 - Dependencies: `R9-A1-PACKAGE-CHECKSUM-BUILD:submitted`; `R9-A2-PACKAGE-REDTEAM-CI:submitted`.
 
-The latest canonical private project maker v1.1 was read before Ghost repository work. I then re-read canonical state, the Round-9 plan, orchestration/task/succession/evidence rules, deferred questions, the explicit `2026-08-07-release-pressure.md` directive, Round-9 supervisor/A1/A2 evidence, the Round-7 identity and dependency audits, the Round-8 documentation audit, the machine-readable candidate identity, and `docs/RELEASE-CANDIDATE-8.8.md`.
+The latest canonical private-project maker v1.1 was read before Ghost repository work. I then re-read canonical state, the Round-9 plan, orchestration/task/succession/evidence rules, deferred questions, the explicit `2026-08-07-release-pressure.md` directive, Round-9 supervisor/A1/A2 evidence, the Round-7 identity and dependency audits, the Round-8 documentation audit, the machine-readable candidate identity, and `docs/RELEASE-CANDIDATE-8.8.md`.
 
 Controlling authority remains unchanged: Round 4 and Round 5 are accepted only at their recorded bounded scopes; Round-6 read-only authenticated inspection is authorized when a functioning carrier exists, while exact current live ChatGPT/Claude structural insertion remains UNKNOWN / NOT CERTIFIED; missing live capture is not a blanket blocker on deterministic final-package certification; publication remains forbidden and `publishReady=false`.
 
@@ -125,7 +125,7 @@ The Round-8 documentation audit remains consistent with the package evidence. Th
 
 ## Research Sources
 - No external research. Exact repository contents, Git comparisons, downloaded CI artifacts, job/run metadata, and prior canonical audits were more probative than another research wake.
-- Canonical orchestration authority: private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
+- Canonical orchestration authority: the private project maker v1.1 and `.gitl/user-directives/2026-08-07-release-pressure.md`.
 - Mandatory repository evidence reviewed:
   - `.gitl/evidence/round-9/worker-1.md`
   - `.gitl/evidence/round-9/worker-3.md`

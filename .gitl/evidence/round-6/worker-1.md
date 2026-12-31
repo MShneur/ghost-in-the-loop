@@ -9,7 +9,7 @@
 - Program: `MOBILE-SHELL-STRUCTURAL`
 - Started at: `2026-08-07T12:11:07Z`
 - Finished at: `2026-08-07T12:16:52Z`
-- Canonical maker: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07
+- Canonical maker: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07
 
 ## State Read
 - Branch: `agent/8.8-repair-resume`
@@ -108,7 +108,7 @@ Only A1 is activated.
 - No structural mount claimed as implemented: PASS.
 
 ## Risks and Limits
-- The project-local orchestration README/task prompt still contain stale `review-after-round` global-freeze wording. Canonical private project Policy B and current state govern execution; the drift remains for the later `DOCS-RECONCILIATION` program.
+- The project-local orchestration README/task prompt still contain stale `review-after-round` global-freeze wording. Canonical the private project Policy B and current state govern execution; the drift remains for the later `DOCS-RECONCILIATION` program.
 - Current ChatGPT host structure has not yet been durably mapped by A1, so no selector/container or teal/blue/red mode is pre-authorized here.
 - A custom element/Shadow DOM design is plausible but not yet proven against all supported browsers, host CSP/Trusted Types conditions, or style/focus interactions.
 - Structural UI near the composer has higher Send-safety and responsive-layout consequence than the existing rail. Any ambiguity must fail closed to the rail rather than force insertion.

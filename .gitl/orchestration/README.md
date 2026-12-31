@@ -1,6 +1,6 @@
 # Ghost Autonomous Round Orchestrator
 
-This directory is the durable control plane for the staggered ChatGPT workers that continue Ghost in the Loop 8.8. It is separate from product code but authoritative for autonomous planning, assignments, evidence, leases, and stopping behavior together with `.gitl/autopilot-state.json`, the current round plan, the canonical private project maker, and explicit user directives.
+This directory is the durable control plane for the staggered ChatGPT workers that continue Ghost in the Loop 8.8. It is separate from product code but authoritative for autonomous planning, assignments, evidence, leases, and stopping behavior together with `.gitl/autopilot-state.json`, the current round plan, the canonical private-project maker, and explicit user directives.
 
 ## Current operating model
 
@@ -70,7 +70,7 @@ The accepted Round-4 and Round-5 review decisions remain bounded to their record
 
 ## Delivery-Pressure Checkpoint
 
-The canonical private project maker v1.1 Delivery-Pressure Checkpoint applies.
+The canonical private-project maker v1.1 Delivery-Pressure Checkpoint applies.
 
 Research fallback is temporarily ineligible whenever a safe, reversible implementation, repair, test, certification, documentation, packaging, dependency-audit, or release-evidence artifact is dependency-ready. A delivery review is forced after the maker's pressure threshold (including six research-only wakes or twelve hours without delivery review), and the smallest falsifiable artifact takes priority over another research loop.
 

@@ -9,7 +9,7 @@
 - Program: `MOBILE-SHELL-STRUCTURAL`
 - Started at: `2026-08-08T03:20:00Z`
 - Finished bounded classification step: after ordinary clean-head run `31237140275` completed at approximately `2026-08-08T03:28:39Z`; no later product mutation occurred in this step.
-- Canonical maker observed first: private project `CHATGPT_AUTOMATION_MAKER.md` v1.1
+- Canonical maker observed first: the private project `automation-policy` v1.1
 - User authority: `.gitl/user-directives/2026-08-07-release-pressure.md`
 
 ## State Read

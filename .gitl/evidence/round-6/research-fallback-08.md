@@ -10,7 +10,7 @@
 - Finished at: 2026-08-07T16:37:27Z
 - Lease claim commit: `5197be030a59ad0adbb310b5a82353b262fcadfb`
 - Inspected pre-claim head: `2d7aab29291ecbf559c8d6167de1f037ad935fbe`
-- Canonical maker: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07
+- Canonical maker: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07
 
 ## State Read
 - Branch: `agent/8.8-repair-resume`.

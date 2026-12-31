@@ -194,18 +194,18 @@ External/live capabilities that may or may not exist for a given worker:
 
 Probe these capabilities rather than assuming them.
 
-## private project and durable coordination
+## Private project and durable coordination
 
-The repository's `.gitl/orchestration/README.md` states that the autonomous control plane combines GitHub durable state with the canonical private project maker and explicit user directives. private project is therefore part of project coordination/roadmap authority, but private Forge content must not be copied into this public repository.
+The repository's `.gitl/orchestration/README.md` states that the autonomous control plane combines GitHub durable state with the canonical private-project maker and explicit user directives. The private project is therefore part of project coordination/roadmap authority, but private project content must not be copied into this public repository.
 
-A continuation worker that has private project access should:
+A continuation worker that has access to the private project should:
 
 1. locate/read the existing Ghost coordination record / canonical maker before changing project direction;
 2. reconcile it with `.gitl/autopilot-state.json`, `.gitl/orchestration/round-plan.json`, task prompts, evidence contracts, user directives and current GitHub branch/CI state;
-3. keep private Forge material private;
-4. write durable non-sensitive implementation/test evidence to GitHub so work does not exist only in chat or Forge.
+3. keep private project material private;
+4. write durable non-sensitive implementation/test evidence to GitHub so work does not exist only in chat or the private project.
 
-If private project is unavailable in the worker environment, record that limitation and continue from the durable GitHub state without inventing Forge contents.
+If the private project is unavailable in the worker environment, record that limitation and continue from the durable GitHub state without inventing the private project's contents.
 
 ## Orchestration and safety constraints
 
@@ -229,7 +229,7 @@ The most valuable next step is independent reproduction and repair of the produc
 ## Independent takeover correction (2026-08-12)
 
 A subsequent independent sweep reconciled the repository, PR #36, CI, the
-attached multi-pass review, `.gitl` state, and the canonical private project
+attached multi-pass review, `.gitl` state, and the canonical private-project
 coordination record. Only non-sensitive coordination conclusions are recorded
 here: 8.8.0 is already on the stable channel; this work remains a narrow hotfix;
 exact Send identity, at-most-once dispatch, CHOICE, route/lease and uncertainty

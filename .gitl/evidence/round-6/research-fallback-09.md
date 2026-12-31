@@ -10,7 +10,7 @@
 - Finished at: 2026-08-07T16:46:35Z
 - Lease claim commit: `a268e8f8652d98f57de260ae69ab00ed20490ade`
 - Inspected pre-claim head: exact ref tip **UNKNOWN** because the connector proved a stable one-state-file-only commit beyond `b250f1d210936751306f80da52907a26e15a901d` but did not expose that intermediate SHA; after claim the branch was independently verified identical to `a268e8f8652d98f57de260ae69ab00ed20490ade` before this evidence write.
-- Canonical maker: `a-private-repository:agent-bridge/CHATGPT_AUTOMATION_MAKER.md`, canonical v1.0 dated 2026-08-07
+- Canonical maker: `private-project:automation-policy`, canonical v1.0 dated 2026-08-07
 
 ## State Read
 - Branch: `agent/8.8-repair-resume`.

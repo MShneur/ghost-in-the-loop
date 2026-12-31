@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only radar for upstream ChatGPT export implementations.
-Runs via existing Oracle/approved runner, never GitHub-hosted Actions.
+Runs via existing private/approved runner, never GitHub-hosted Actions.
 Prints only metadata and potentially relevant upstream changes, not user chat content.
 """
 import argparse

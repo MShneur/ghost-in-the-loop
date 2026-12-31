@@ -12,7 +12,7 @@
 
 ## Authority and Delivery-Pressure Decision
 
-The canonical private project maker v1.1 was read before project work. The explicit release-pressure directive remains authoritative: bounded Round-4 and Round-5 certifications stay accepted only at their recorded scopes; Round-6 read-only live inspection remains authorized; missing current live capture does not block deterministic repository-native delivery work. The Delivery-Pressure Checkpoint selected this executable falsifiable BUILD-IDENTITY artifact over research. No research-only fallback was used.
+The canonical private-project maker v1.1 was read before project work. The explicit release-pressure directive remains authoritative: bounded Round-4 and Round-5 certifications stay accepted only at their recorded scopes; Round-6 read-only live inspection remains authorized; missing current live capture does not block deterministic repository-native delivery work. The Delivery-Pressure Checkpoint selected this executable falsifiable BUILD-IDENTITY artifact over research. No research-only fallback was used.
 
 ## Implementation
 

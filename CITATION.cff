@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Ghost in the Loop"
+abstract: "Ghost in the Loop is a browser userscript and Firefox extension that works alongside the user in AI chat websites and automates repetitive conversation workflows. It runs continuation loops, prompt queues, roadmaps, and fixed workflows, supports switching personas, and exports conversations to Markdown or JSON."
+authors:
+  - given-names: Michael
+    family-names: Shneur
+    orcid: "https://orcid.org/0009-0007-4655-9415"
+repository-code: "https://github.com/MShneur/ghost-in-the-loop"
+url: "https://github.com/MShneur/ghost-in-the-loop"
+license: AGPL-3.0-only
+keywords:
+  - "artificial intelligence"
+  - "browser extension"
+  - "userscript"
+  - "Tampermonkey"
+  - "Firefox extension"
+  - "AI chat"
+  - "workflow automation"
+  - "conversation export"
+version: "9.0.28"
+date-released: 2026-12-31

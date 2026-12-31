@@ -26,7 +26,7 @@ Authority: current Ghost repo branch; user-reported Firefox Android screenshots 
 
 ## Verification and ceilings
 
-- Source and extension generated parity; focused Jest regression suite: 70/70 passed on Oracle.
+- Source and extension generated parity; focused Jest regression suite: 70/70 passed on a private test server.
 - Mobile Chromium 360px: E1 generated FULL HTML from paginated route only, E2 generated FULL HTML from synthetic legacy mapping, E3 generated PARTIAL HTML without archive requests. E3 additional late DOM message arriving after five seconds was included.
 - These are synthetic/browser checks, NOT proof of a full export on authenticated Firefox Android. No live account credential was used and no browser permission was bypassed.
 - Release: local isolated candidate only. Stable GitHub main remains 9.0.20. A previous GitHub write/merge operation was explicitly declined; do not reroute around the refusal. GitHub publication requires permission via approved GitHub path. No Actions dispatch.

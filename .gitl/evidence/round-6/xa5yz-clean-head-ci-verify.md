@@ -5,7 +5,7 @@
 - Assignment: `R6-XA5YZ-ORDINARY-CI-VERIFY`
 - Program: `MOBILE-SHELL-STRUCTURAL`
 - Executed role: successor test-engineer / CI verifier
-- Canonical maker: private project `CHATGPT_AUTOMATION_MAKER.md` v1.1
+- Canonical maker: the private project `automation-policy` v1.1
 - Lease holder: `scheduled-successor-r6-xa5yz-ci-verify-05`
 - Lease claim commit: `6c96ed40a4cc9b1268ddc9bcb455668ed9138d21`
 - Isolated branch: `agent/8.8-repair-resume`

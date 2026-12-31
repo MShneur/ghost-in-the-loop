@@ -11,7 +11,7 @@
 
 ## State and authority read
 
-Read the canonical private project maker v1.1 first, then current `.gitl/autopilot-state.json`, Round-7 plan, task/orchestration rules, succession rule, evidence contract, deferred-question queue, explicit release-pressure directive, and A1 build-identity evidence. The Delivery-Pressure Checkpoint made this executable dependency audit higher priority than research. R4/R5 remain accepted only at their recorded bounded scopes. R6 read-only inspection remains authorized while exact current live ChatGPT/Claude structural insertion remains not certified. `publishReady` remains false.
+Read the canonical private-project maker v1.1 first, then current `.gitl/autopilot-state.json`, Round-7 plan, task/orchestration rules, succession rule, evidence contract, deferred-question queue, explicit release-pressure directive, and A1 build-identity evidence. The Delivery-Pressure Checkpoint made this executable dependency audit higher priority than research. R4/R5 remain accepted only at their recorded bounded scopes. R6 read-only inspection remains authorized while exact current live ChatGPT/Claude structural insertion remains not certified. `publishReady` remains false.
 
 ## Bounded step
 

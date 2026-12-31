@@ -30,13 +30,13 @@ Before changing code, read at minimum:
 
 Also inspect PR #36, its current diff, current CI, recent related commits/issues, and any newer branch movement before writing.
 
-## private project
+## Private project
 
-Ghost's orchestration documentation says the durable control plane is coordinated with a canonical private project maker/coordination record. If your environment has private project access, locate and read the existing Ghost coordination record before changing project direction, then reconcile it with GitHub durable state.
+Ghost's orchestration documentation says the durable control plane is coordinated with a canonical private-project maker/coordination record. If your environment has access to the private project, locate and read the existing Ghost coordination record before changing project direction, then reconcile it with GitHub durable state.
 
-Do **not** copy private private project content into this public repository, logs, third-party services, or chat. Summarize only non-sensitive decisions/evidence that must become durable GitHub state.
+Do **not** copy private project content into this public repository, logs, third-party services, or chat. Summarize only non-sensitive decisions/evidence that must become durable GitHub state.
 
-If private project is not accessible from Claude Code, explicitly record `private project unavailable in this environment` and continue from authoritative GitHub state. Do not invent its contents and do not block narrow reversible debugging solely because Forge is unavailable.
+If the private project is not accessible from Claude Code, explicitly record `the private project unavailable in this environment` and continue from authoritative GitHub state. Do not invent its contents and do not block narrow reversible debugging solely because the private project is unavailable.
 
 ## Field failure to reproduce
 
@@ -103,7 +103,7 @@ Potential live/external capabilities that may exist but must be verified:
 - web/network research;
 - macOS/Safari, Android, iOS/iPad, Firefox/Gecko environments represented by historical BrowserStack/live-host branches.
 
-Do not request or expose secrets. Use existing configured environment variables/secrets only. Do not send private private project material to external services.
+Do not request or expose secrets. Use existing configured environment variables/secrets only. Do not send private project material to external services.
 
 ## Preferred investigation sequence
 
@@ -154,7 +154,7 @@ If the canary cannot run, the release state must say live ChatGPT is unverified 
 - Do not tag or publish.
 - Do not create a GitHub Release.
 - Do not change stable userscript update/download URLs.
-- Do not expose secrets or private private project content.
+- Do not expose secrets or private project content.
 
 ## Expected deliverable
 

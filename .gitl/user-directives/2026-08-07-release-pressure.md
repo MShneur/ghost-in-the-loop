@@ -53,7 +53,7 @@ If a worker concludes even a prototype cannot safely be built, it must identify 
 
 ## Delivery-Pressure Checkpoint
 
-Adopt the private project canonical maker v1.1 Delivery-Pressure Checkpoint immediately.
+Adopt the the private project canonical maker v1.1 Delivery-Pressure Checkpoint immediately.
 
 A checkpoint is due when any of these are true:
 

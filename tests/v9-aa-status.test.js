@@ -9,7 +9,7 @@ describe('Ghost 9.0.18 AA state truthfulness',()=>{
     const w=dom.window,host=w.document.querySelector('dil-renderer');
     let grants=0;
     const closed=host.attachShadow({mode:'closed'});
-    closed.innerHTML='<div><h3>private Mago wants to use private project private mcp to run Oracle List.</h3><div><button>Cancel</button><button>Approve</button></div></div>';
+    closed.innerHTML='<div><h3>Alex Example wants to use a private project connector to run List Files.</h3><div><button>Cancel</button><button>Approve</button></div></div>';
     closed.querySelectorAll('button')[1].addEventListener('click',()=>grants++);
     w.GM_getValue=(k,d)=>d;w.GM_setValue=()=>{};w.GM_setClipboard=()=>{};w.GM_notification=()=>{};w.scrollTo=()=>{};
     try{

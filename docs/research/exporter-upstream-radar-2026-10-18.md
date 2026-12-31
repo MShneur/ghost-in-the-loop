@@ -8,7 +8,7 @@
 
 ## Landscape and qualified donors
 - 100 GitHub search-result metadata records: `docs/research/chatgpt-exporters-top100-metadata-2026-10-18.json`. This is a metadata **landscape**, NOT 100 code reviews, rankings, licenses cleared for reuse, or proof all 100 products export ChatGPT.
-- Read-only radar executable: `scripts/upstream-exporter-radar.py --days 7`. It checks **seven curated public upstream repos**, their recent commits and releases; returned 19 keyword-relevant commit titles and zero HTTP errors in Oracle field run. Keyword hits are intake leads requiring verification, not automatically accepted fixes.
+- Read-only radar executable: `scripts/upstream-exporter-radar.py --days 7`. It checks **seven curated public upstream repos**, their recent commits and releases; returned 19 keyword-relevant commit titles and zero HTTP errors in a field run on a private server. Keyword hits are intake leads requiring verification, not automatically accepted fixes.
 - High-priority projects:
   - [pionxzh/chatgpt-exporter](https://github.com/pionxzh/chatgpt-exporter): active MIT userscript/export source; examine request/response adaptation, rich-turn fallback and attachment handling before adopting.
   - [rashidazarang/chatgpt-chat-exporter](https://github.com/rashidazarang/chatgpt-chat-exporter): MIT; assess export behavior and API assumptions.
